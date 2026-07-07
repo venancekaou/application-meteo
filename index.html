@@ -1,0 +1,132 @@
+<!-- 
+@Auteur : Venance Kaou
+@Projet : Application météo
+@Date : Mai 2026 
+-->
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Météo - Venance Kaou</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- En-tête de recherche -->
+      <header class="header">
+        <h1 class="header__title">Météo</h1>
+        <p class="header__tagline">
+          Entrez une ville pour voir la météo actuelle
+        </p>
+
+        <div class="search-bar">
+          <input
+            type="text"
+            id="city-input"
+            class="search-input"
+            placeholder="Ex : Paris, Dakar, Lyon..."
+            autocomplete="off"
+            maxlength="60"
+          />
+          <button id="search-btn" class="search-btn">Rechercher</button>
+        </div>
+        <!-- Affichage de la liste de sugestion -->
+        <ul id="suggestions" class="suggestions hidden"></ul>
+        <!-- Suggestions de villes rapides -->
+        <div class="quick-cities">
+          <span class="quick-label">Villes rapides :</span>
+          <button class="quick-btn" data-city="Parakou">Parakou</button>
+          <button class="quick-btn" data-city="Dakar">Dakar</button>
+          <button class="quick-btn" data-city="Paris">Paris</button>
+          <button class="quick-btn" data-city="Cotonou">Cotonou</button>
+          <button class="quick-btn" data-city="Abidjan">Abidjan</button>
+        </div>
+      </header>
+
+      <!-- Zone de résultats (masquée par défaut, JS la rend visible) -->
+      <main id="result-section" class="result-section hidden">
+        <!-- Carte principale météo -->
+        <div class="weather-card">
+          <!-- Localisation et date -->
+          <div class="weather-card__location">
+            <span id="city-name" class="city-name">--</span>
+            <span id="country-name" class="country-name">--</span>
+          </div>
+          <p id="current-date" class="current-date">--</p>
+
+          <!-- Température et icône -->
+          <div class="weather-card__main">
+            <div id="weather-icon" class="weather-icon">--</div>
+            <div class="temp-block">
+              <span id="temperature" class="temperature">--</span>
+              <span class="temp-unit">°C</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p id="weather-description" class="weather-description">--</p>
+
+          <!-- Ressentie -->
+          <p id="feels-like" class="feels-like">Ressenti : --°C</p>
+        </div>
+
+        <!-- Grille de détails météo -->
+        <div class="details-grid">
+          <div class="detail-card">
+            <div class="detail-card__icon">💧</div>
+            <div class="detail-card__label">Humidité</div>
+            <div id="humidity" class="detail-card__value">--%</div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-card__icon">💨</div>
+            <div class="detail-card__label">Vent</div>
+            <div id="wind-speed" class="detail-card__value">-- km/h</div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-card__icon">👁️</div>
+            <div class="detail-card__label">Visibilité</div>
+            <div id="visibility" class="detail-card__value">-- km</div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-card__icon">🌡️</div>
+            <div class="detail-card__label">Précipitations</div>
+            <div id="precipitation" class="detail-card__value">-- mm</div>
+          </div>
+        </div>
+
+        <!-- Prévisions sur 5 jours -->
+        <section class="forecast-section">
+          <h2 class="forecast-title">Prévisions — 5 prochains jours</h2>
+          <div id="forecast-list" class="forecast-list"></div>
+        </section>
+      </main>
+
+      <!-- État de chargement (masqué par défaut) -->
+      <div id="loading-state" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p class="loading-text">Récupération des données météo...</p>
+      </div>
+
+      <!-- État d'erreur (masqué par défaut) -->
+      <div id="error-state" class="error-state hidden">
+        <div class="error-state__icon">🌧️</div>
+        <p id="error-message" class="error-state__message">
+          Ville introuvable.
+        </p>
+        <p class="error-state__sub">Vérifiez l'orthographe et réessayez.</p>
+      </div>
+
+      <!-- État initial / vide (visible au démarrage) -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-state__icon">🌍</div>
+        <!-- <p class="empty-state__text">Recherchez une ville pour commencer</p> -->
+        <p class="empty-state__text">Venance Kaou</p>
+      </div>
+    </div>
+  </body>
+</html>
